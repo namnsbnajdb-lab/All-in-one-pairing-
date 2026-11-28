@@ -1,0 +1,6 @@
+{
+  "name": "GOJOxKAGUYA • Bot Pairing",
+  "description": "WhatsApp bot pairing hub — fast, secure, and beautifully simple.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
