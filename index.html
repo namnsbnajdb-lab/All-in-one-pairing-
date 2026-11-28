@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#08060f" />
+    <meta name="theme-color" content="#07050f" />
     <title>GOJOxKAGUYA • Bot Pairing</title>
     <meta name="description" content="WhatsApp bot pairing hub — fast, secure, and beautifully simple." />
     <meta property="og:title" content="GOJOxKAGUYA • Bot Pairing" />
@@ -13,13 +13,2623 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <style>
+      /* ============================================================
+         DESIGN TOKENS & HOUDINI ANGLE
+         ============================================================ */
+      @property --prism-angle {
+        syntax: "<angle>";
+        initial-value: 135deg;
+        inherits: false;
+      }
+
+      :root {
+        --bg: #07050f;
+        --surface: rgba(255, 255, 255, 0.038);
+        --surface-hover: rgba(255, 255, 255, 0.072);
+        --border: rgba(255, 255, 255, 0.09);
+        --border-hover: rgba(255, 255, 255, 0.2);
+        --text: #ffffff;
+        --text-muted: rgba(255, 255, 255, 0.66);
+        --text-dim: rgba(255, 255, 255, 0.46);
+        --accent-pink: #ff5fb5;
+        --accent-violet: #a78bfa;
+        --accent-cyan: #22d3ee;
+        --accent-green: #22c55e;
+        --accent-amber: #f59e0b;
+        --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --smooth: cubic-bezier(0.16, 1, 0.3, 1);
+        --radius-card: 24px;
+        --radius-icon: 15px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        color-scheme: dark;
+        background-color: var(--bg);
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background-color: transparent;
+        color: var(--text);
+        font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        letter-spacing: -0.008em;
+        line-height: 1.5;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      ::selection {
+        background: rgba(255, 95, 181, 0.3);
+        color: #ffffff;
+      }
+
+      h1,
+      h2,
+      h3,
+      .font-display {
+        font-family: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+        text-wrap: balance;
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input {
+        font-family: inherit;
+      }
+
+      .font-mono-code {
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ============================================================
+         TOP SCROLL PROGRESS BAR
+         ============================================================ */
+      .scroll-progress-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2.5px;
+        z-index: 60;
+        pointer-events: none;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .scroll-progress-fill {
+        width: 100%;
+        height: 100%;
+        transform-origin: 0% 50%;
+        transform: scaleX(0);
+        background: linear-gradient(90deg, #ff5fb5 0%, #a78bfa 50%, #22d3ee 100%);
+        box-shadow:
+          0 0 12px rgba(255, 95, 181, 0.65),
+          0 0 22px rgba(34, 211, 238, 0.45);
+        will-change: transform;
+      }
+
+      /* ============================================================
+         ATMOSPHERIC AURORA, HORIZON PRISM & ARCHITECTURAL GRID
+         ============================================================ */
+      .page-shell {
+        position: relative;
+        isolation: isolate;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .aurora-canvas {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+        background:
+          radial-gradient(1100px 560px at 50% -14%, rgba(167, 139, 250, 0.24), transparent 68%),
+          radial-gradient(900px 620px at 10% 10%, rgba(255, 95, 181, 0.22), transparent 62%),
+          radial-gradient(880px 620px at 90% 78%, rgba(34, 211, 238, 0.18), transparent 62%),
+          var(--bg);
+      }
+
+      .aurora-beam {
+        position: absolute;
+        top: -22%;
+        left: -10%;
+        right: -10%;
+        height: 68%;
+        background: conic-gradient(
+          from 195deg at 50% 0%,
+          transparent 0deg,
+          rgba(255, 95, 181, 0.12) 45deg,
+          rgba(167, 139, 250, 0.16) 95deg,
+          rgba(34, 211, 238, 0.12) 145deg,
+          transparent 200deg
+        );
+        filter: blur(52px);
+        opacity: 0.9;
+        transform-origin: 50% 0%;
+        animation: beamSweep 18s ease-in-out infinite alternate;
+        will-change: transform, opacity;
+      }
+
+      .aurora-orb {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(76px);
+        will-change: transform, opacity;
+        pointer-events: none;
+      }
+
+      .aurora-orb-pink {
+        width: 600px;
+        height: 600px;
+        top: -140px;
+        left: -100px;
+        background: radial-gradient(circle, rgba(255, 95, 181, 0.34), rgba(255, 95, 181, 0.08) 52%, transparent 72%);
+        animation: auroraDriftA 20s ease-in-out infinite alternate;
+      }
+
+      .aurora-orb-violet {
+        width: 640px;
+        height: 640px;
+        top: 16%;
+        right: -160px;
+        background: radial-gradient(circle, rgba(167, 139, 250, 0.3), rgba(167, 139, 250, 0.06) 54%, transparent 72%);
+        animation: auroraDriftB 24s ease-in-out infinite alternate;
+      }
+
+      .aurora-orb-cyan {
+        width: 580px;
+        height: 580px;
+        bottom: -160px;
+        left: 24%;
+        background: radial-gradient(circle, rgba(34, 211, 238, 0.24), rgba(34, 211, 238, 0.05) 54%, transparent 72%);
+        animation: auroraDriftC 22s ease-in-out infinite alternate;
+      }
+
+      @keyframes beamSweep {
+        0% { transform: rotate(-4deg) scale(1); opacity: 0.78; }
+        100% { transform: rotate(4deg) scale(1.06); opacity: 1; }
+      }
+
+      @keyframes auroraDriftA {
+        0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+        100% { transform: translate3d(70px, 50px, 0) scale(1.1); opacity: 1; }
+      }
+
+      @keyframes auroraDriftB {
+        0% { transform: translate3d(0, 0, 0) scale(1.04); opacity: 0.8; }
+        100% { transform: translate3d(-65px, 45px, 0) scale(0.95); opacity: 0.96; }
+      }
+
+      @keyframes auroraDriftC {
+        0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+        100% { transform: translate3d(55px, -40px, 0) scale(1.08); opacity: 0.92; }
+      }
+
+      .aurora-canvas::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(125% 95% at 50% 10%, transparent 45%, rgba(4, 2, 10, 0.62));
+      }
+
+      .aurora-canvas::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        opacity: 0.04;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      .hairline-grid {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.48;
+        background-image:
+          radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.16) 1px, transparent 0),
+          linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 32px 32px, 64px 64px, 64px 64px;
+        mask-image: radial-gradient(ellipse 85% 75% at 50% 28%, #000 20%, transparent 85%);
+        -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 28%, #000 20%, transparent 85%);
+      }
+
+      /* ============================================================
+         LAYOUT & HEADER (3-ZONE CONTRACT)
+         ============================================================ */
+      .container {
+        width: 100%;
+        max-width: 1152px;
+        margin: 0 auto;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding-left: 32px;
+          padding-right: 32px;
+        }
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(7, 5, 15, 0.72);
+        -webkit-backdrop-filter: blur(22px);
+        backdrop-filter: blur(22px);
+      }
+
+      .topbar-inner {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+
+      .brand-wordmark {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 1.125rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .topnav {
+        display: none;
+        align-items: center;
+        gap: 28px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.66);
+      }
+
+      .topnav a {
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.18s ease;
+      }
+
+      .topnav a:hover {
+        color: #ffffff;
+      }
+
+      @media (min-width: 768px) {
+        .topnav {
+          display: flex;
+        }
+      }
+
+      main.main-content {
+        position: relative;
+        z-index: 10;
+        flex: 1;
+        padding-top: 40px;
+        padding-bottom: 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 64px;
+      }
+
+      @media (min-width: 640px) {
+        main.main-content {
+          padding-top: 64px;
+          padding-bottom: 72px;
+          gap: 80px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        main.main-content {
+          padding-top: 80px;
+          padding-bottom: 84px;
+          gap: 88px;
+        }
+      }
+
+      /* ============================================================
+         BUTTONS & SURFACES
+         ============================================================ */
+      .btn-prism {
+        position: relative;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        border: 0;
+        cursor: pointer;
+        background: linear-gradient(135deg, #ff5fb5 0%, #a78bfa 55%, #22d3ee 100%);
+        color: #08060f;
+        font-weight: 700;
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.55),
+          0 10px 28px -8px rgba(255, 95, 181, 0.55);
+        transition: transform 0.35s var(--spring), box-shadow 0.2s ease, filter 0.2s ease;
+      }
+
+      .btn-prism:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.06);
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.65),
+          0 14px 34px -6px rgba(255, 95, 181, 0.65);
+      }
+
+      .btn-prism:active {
+        transform: translateY(0) scale(0.98);
+      }
+
+      .btn-prism-sm {
+        padding: 9px 16px;
+        border-radius: 12px;
+        font-size: 0.8125rem;
+      }
+
+      .btn-prism-lg {
+        padding: 12px 24px;
+        border-radius: 16px;
+        font-size: 0.875rem;
+      }
+
+      .glass-surface {
+        background: rgba(255, 255, 255, 0.036);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        -webkit-backdrop-filter: blur(20px) saturate(165%);
+        backdrop-filter: blur(20px) saturate(165%);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      }
+
+      .btn-glass {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 20px;
+        border-radius: 16px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.84);
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+      }
+
+      .btn-glass:hover {
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.24);
+        background: rgba(255, 255, 255, 0.065);
+      }
+
+      /* ============================================================
+         HERO & PRISM AVATAR BEZEL
+         ============================================================ */
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: 5fr 7fr;
+          gap: 56px;
+        }
+      }
+
+      .hero-identity {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-identity {
+          align-items: flex-start;
+          text-align: left;
+        }
+      }
+
+      .prism-avatar-shell {
+        position: relative;
+        width: 116px;
+        height: 116px;
+        border-radius: 34px;
+        padding: 3px;
+        background: conic-gradient(
+          from var(--prism-angle),
+          #ff5fb5 0deg,
+          #a78bfa 120deg,
+          #22d3ee 240deg,
+          #ff5fb5 360deg
+        );
+        box-shadow:
+          0 24px 56px -18px rgba(255, 95, 181, 0.48),
+          0 12px 32px -12px rgba(167, 139, 250, 0.42),
+          inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        animation:
+          prismSpin 10s linear infinite,
+          avatarFloat 6.5s ease-in-out infinite;
+        will-change: transform;
+      }
+
+      @media (min-width: 640px) {
+        .prism-avatar-shell {
+          width: 128px;
+          height: 128px;
+          border-radius: 36px;
+        }
+      }
+
+      .prism-avatar-shell::before {
+        content: "";
+        position: absolute;
+        inset: -26px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 95, 181, 0.36) 0%,
+          rgba(167, 139, 250, 0.22) 45%,
+          transparent 72%
+        );
+        filter: blur(28px);
+        z-index: -1;
+        animation: glowBreath 5.5s ease-in-out infinite;
+      }
+
+      .prism-avatar-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: 33px;
+        overflow: hidden;
+        background: #0b0814;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
+
+      .prism-avatar-inner::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, transparent 42%);
+        pointer-events: none;
+      }
+
+      .prism-avatar-inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .avatar-svg-fallback {
+        width: 100%;
+        height: 100%;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(circle at 30% 25%, rgba(255, 95, 181, 0.28), transparent 55%),
+          radial-gradient(circle at 75% 75%, rgba(34, 211, 238, 0.24), transparent 55%),
+          #0c0818;
+      }
+
+      @keyframes prismSpin {
+        to { --prism-angle: 495deg; }
+      }
+
+      @keyframes avatarFloat {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-6px) rotate(-1deg); }
+      }
+
+      @keyframes glowBreath {
+        0%, 100% { opacity: 0.72; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.07); }
+      }
+
+      .hero-kicker {
+        margin-top: 28px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.56);
+      }
+
+      .hero-title {
+        margin-top: 12px;
+        font-size: clamp(2.35rem, 4.5vw, 3.6rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.04;
+        background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #cbb8ff 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-desc {
+        margin-top: 16px;
+        max-width: 42ch;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--text-muted);
+      }
+
+      .hero-actions {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-actions {
+          justify-content: flex-start;
+        }
+      }
+
+      .section-bar {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .section-bar-title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: rgba(255, 255, 255, 0.72);
+        white-space: nowrap;
+      }
+
+      .section-bar-line {
+        height: 1px;
+        flex: 1;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), transparent);
+      }
+
+      /* ============================================================
+         JELLY-GLASS PORTAL CARDS & PANELS
+         ============================================================ */
+      .links-stack {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .jelly-card,
+      .jelly-panel {
+        --accent: #ff5fb5;
+        --mx: 50%;
+        --my: 50%;
+        position: relative;
+        border-radius: var(--radius-card);
+        isolation: isolate;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.056) 0%,
+          rgba(255, 255, 255, 0.022) 100%
+        );
+        -webkit-backdrop-filter: blur(22px) saturate(180%);
+        backdrop-filter: blur(22px) saturate(180%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.1),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+          0 6px 20px -6px rgba(0, 0, 0, 0.45);
+        transition:
+          transform 0.45s var(--spring),
+          border-color 0.22s var(--smooth),
+          background 0.25s var(--smooth),
+          box-shadow 0.4s var(--smooth);
+        will-change: transform;
+      }
+
+      .jelly-card {
+        display: block;
+        padding: 16px 18px;
+      }
+
+      @media (min-width: 640px) {
+        .jelly-card {
+          padding: 18px 20px;
+        }
+      }
+
+      .jelly-panel {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 24px;
+      }
+
+      @media (min-width: 640px) {
+        .jelly-panel {
+          padding: 28px;
+        }
+      }
+
+      .jelly-card::before,
+      .jelly-panel::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 52%;
+        border-radius: var(--radius-card) var(--radius-card) 50% 50%;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.09) 0%,
+          rgba(255, 255, 255, 0) 85%
+        );
+        pointer-events: none;
+        opacity: 0.74;
+        transition: opacity 0.25s ease;
+      }
+
+      .jelly-card::after,
+      .jelly-panel::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -65%;
+        width: 46%;
+        height: 100%;
+        background: linear-gradient(
+          105deg,
+          transparent,
+          rgba(255, 255, 255, 0.085),
+          transparent
+        );
+        transform: skewX(-20deg);
+        transition: transform 0.8s var(--smooth);
+        pointer-events: none;
+      }
+
+      .jelly-spotlight {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+          340px circle at var(--mx) var(--my),
+          color-mix(in srgb, var(--accent) 16%, transparent),
+          transparent 72%
+        );
+        transition: opacity 0.28s var(--smooth);
+      }
+
+      .jelly-border-glow {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        pointer-events: none;
+        opacity: 0;
+        background: radial-gradient(
+          240px circle at var(--mx) var(--my),
+          color-mix(in srgb, var(--accent) 70%, rgba(255, 255, 255, 0.5)),
+          transparent 70%
+        );
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        transition: opacity 0.28s var(--smooth);
+      }
+
+      .jelly-card:hover .jelly-spotlight,
+      .jelly-card:focus-within .jelly-spotlight,
+      .jelly-card:hover .jelly-border-glow,
+      .jelly-card:focus-within .jelly-border-glow,
+      .jelly-panel:hover .jelly-spotlight,
+      .jelly-panel:focus-within .jelly-spotlight,
+      .jelly-panel:hover .jelly-border-glow,
+      .jelly-panel:focus-within .jelly-border-glow {
+        opacity: 1;
+      }
+
+      .jelly-card:hover,
+      .jelly-card:focus-visible,
+      .jelly-panel:hover {
+        transform: translateY(-3px) scale(1.008);
+        border-color: color-mix(in srgb, var(--accent) 40%, rgba(255, 255, 255, 0.16));
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.078) 0%,
+          rgba(255, 255, 255, 0.034) 100%
+        );
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.38),
+          0 22px 46px -18px rgba(0, 0, 0, 0.74),
+          0 0 34px -9px color-mix(in srgb, var(--accent) 40%, transparent);
+        outline: none;
+      }
+
+      .jelly-card:hover::before,
+      .jelly-panel:hover::before {
+        opacity: 1;
+      }
+
+      .jelly-card:hover::after,
+      .jelly-panel:hover::after {
+        transform: translateX(370%) skewX(-20deg);
+      }
+
+      .jelly-card:active {
+        transform: translateY(-1px) scale(0.988);
+        transition-duration: 0.12s;
+      }
+
+      .jelly-panel.is-selected {
+        border-color: color-mix(in srgb, var(--accent) 45%, rgba(255, 255, 255, 0.2));
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.16),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.38),
+          0 18px 42px -18px rgba(0, 0, 0, 0.72),
+          0 0 28px -10px color-mix(in srgb, var(--accent) 34%, transparent);
+      }
+
+      .jelly-icon {
+        flex: 0 0 auto;
+        width: 46px;
+        height: 46px;
+        border-radius: var(--radius-icon);
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        background: radial-gradient(
+          125% 125% at 28% 20%,
+          color-mix(in srgb, var(--accent) 30%, transparent),
+          color-mix(in srgb, var(--accent) 8%, transparent) 72%
+        );
+        border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.28),
+          inset 0 -2px 4px color-mix(in srgb, var(--accent) 24%, transparent),
+          0 6px 16px -6px color-mix(in srgb, var(--accent) 55%, transparent);
+        transition: transform 0.45s var(--spring), box-shadow 0.3s ease;
+      }
+
+      .jelly-card:hover .jelly-icon,
+      .jelly-panel:hover .jelly-icon {
+        transform: rotate(-7deg) scale(1.08);
+        box-shadow:
+          inset 0 1px 1px rgba(255, 255, 255, 0.38),
+          inset 0 -2px 5px color-mix(in srgb, var(--accent) 36%, transparent),
+          0 8px 22px -4px color-mix(in srgb, var(--accent) 72%, transparent);
+      }
+
+      .jelly-arrow {
+        flex: 0 0 auto;
+        width: 34px;
+        height: 34px;
+        border-radius: 9999px;
+        display: grid;
+        place-items: center;
+        color: var(--text-muted);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition:
+          transform 0.45s var(--spring),
+          background-color 0.2s ease,
+          color 0.2s ease,
+          box-shadow 0.3s ease,
+          border-color 0.2s ease;
+      }
+
+      .jelly-arrow-sm {
+        width: 28px;
+        height: 28px;
+      }
+
+      .jelly-card:hover .jelly-arrow,
+      .jelly-panel:hover .jelly-arrow {
+        background: var(--accent);
+        border-color: transparent;
+        color: #08060f;
+        transform: translateX(2px) rotate(-45deg) scale(1.08);
+        box-shadow: 0 4px 18px -3px var(--accent);
+      }
+
+      .card-row {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .card-body {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .card-cat {
+        font-size: 0.75rem;
+        color: var(--text-dim);
+        margin-bottom: 2px;
+      }
+
+      .card-title {
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .card-sub {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.52);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-top: 2px;
+      }
+
+      .copy-icon-btn {
+        min-width: 40px;
+        min-height: 40px;
+        border-radius: 9999px;
+        border: 0;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.46);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: color 0.18s ease, background-color 0.18s ease;
+      }
+
+      .copy-icon-btn:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      /* ============================================================
+         ATMOSPHERIC SVG WAVE DIVIDERS
+         ============================================================ */
+      .section-divider {
+        position: relative;
+        width: 100%;
+        padding: 8px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        user-select: none;
+      }
+
+      .divider-glow-band {
+        position: absolute;
+        left: 12%;
+        right: 12%;
+        height: 24px;
+        border-radius: 9999px;
+        filter: blur(22px);
+        opacity: 0.34;
+        pointer-events: none;
+      }
+
+      .divider-wave-svg {
+        position: relative;
+        width: 100%;
+        height: 42px;
+      }
+
+      .divider-pulse-path {
+        stroke-dasharray: 210 990;
+        stroke-dashoffset: 1200;
+        animation: waveFlow 6.5s linear infinite;
+      }
+
+      @keyframes waveFlow {
+        from { stroke-dashoffset: 1200; }
+        to { stroke-dashoffset: 0; }
+      }
+
+      .divider-prism-node {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        transform: rotate(45deg);
+        border-radius: 2px;
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        box-shadow: 0 0 12px rgba(167, 139, 250, 0.85);
+      }
+
+      /* ============================================================
+         SETUP RAIL (3 STEPS)
+         ============================================================ */
+      .section-head {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      @media (min-width: 768px) {
+        .section-head {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .section-kicker {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .section-title {
+        margin-top: 4px;
+        font-size: clamp(1.5rem, 3vw, 1.875rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #ffffff;
+      }
+
+      .section-aside {
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.56);
+        max-width: 38ch;
+      }
+
+      .steps-rail {
+        border-radius: var(--radius-card);
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      @media (min-width: 768px) {
+        .steps-rail {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .step-cell {
+        padding: 24px 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .step-cell:last-child {
+        border-bottom: 0;
+      }
+
+      @media (min-width: 768px) {
+        .step-cell {
+          border-bottom: 0;
+          border-right: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .step-cell:last-child {
+          border-right: 0;
+        }
+      }
+
+      .step-num {
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+
+      .step-title {
+        margin-top: 12px;
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: #ffffff;
+      }
+
+      .step-desc {
+        margin-top: 8px;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      /* ============================================================
+         PORTAL GUIDE & PAIR CODE PREP
+         ============================================================ */
+      .portal-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .tablist {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.085);
+      }
+
+      .tab-btn {
+        min-height: 36px;
+        padding: 6px 14px;
+        border-radius: 8px;
+        border: 0;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 0.75rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.18s ease, color 0.18s ease;
+      }
+
+      .tab-btn:hover {
+        color: #ffffff;
+      }
+
+      .tab-btn[aria-selected="true"] {
+        background: #ffffff;
+        color: #08060f;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(255, 255, 255, 0.15);
+      }
+
+      .sound-btn {
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.085);
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 0.75rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.18s ease, color 0.18s ease;
+      }
+
+      .sound-btn:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #ffffff;
+      }
+
+      .guide-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        align-items: stretch;
+        margin-bottom: 24px;
+      }
+
+      @media (min-width: 768px) {
+        .guide-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .panel-inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+      }
+
+      .panel-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .panel-index {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.42);
+      }
+
+      .panel-descriptor {
+        margin-top: 20px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .panel-heading {
+        margin-top: 4px;
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: #ffffff;
+      }
+
+      .panel-summary {
+        margin-top: 8px;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .panel-list {
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 0.875rem;
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .panel-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        line-height: 1.45;
+      }
+
+      .panel-footer {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .panel-domain {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.46);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .panel-cta {
+        min-height: 38px;
+        padding: 6px 6px 6px 14px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: background-color 0.18s ease;
+      }
+
+      .panel-cta:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      /* Pair Code Prep Bar */
+      .prep-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      @media (min-width: 1024px) {
+        .prep-grid {
+          grid-template-columns: 5fr 4fr 3fr;
+        }
+      }
+
+      .prep-lead {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .prep-label {
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.62);
+        margin-bottom: 6px;
+      }
+
+      .prep-input {
+        width: 100%;
+        height: 44px;
+        padding: 0 16px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.42);
+        border: 1px solid rgba(255, 255, 255, 0.13);
+        color: #ffffff;
+        font-size: 0.875rem;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .prep-input::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+      }
+
+      .prep-input:focus {
+        outline: none;
+        border-color: rgba(255, 95, 181, 0.65);
+        box-shadow: 0 0 0 3px rgba(255, 95, 181, 0.22);
+      }
+
+      .prep-output {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      @media (min-width: 1024px) {
+        .prep-output {
+          justify-content: flex-end;
+          padding-top: 20px;
+        }
+      }
+
+      .prep-digits-wrap {
+        min-width: 0;
+      }
+
+      @media (min-width: 1024px) {
+        .prep-digits-wrap {
+          text-align: right;
+        }
+      }
+
+      .prep-status {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.46);
+      }
+
+      .prep-digits {
+        margin-top: 2px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .btn-copy-digits {
+        min-height: 42px;
+        padding: 8px 16px;
+        border-radius: 12px;
+        border: 0;
+        background: #ffffff;
+        color: #08060f;
+        font-size: 0.75rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(255, 255, 255, 0.16);
+        transition: opacity 0.18s ease, background-color 0.18s ease;
+      }
+
+      .btn-copy-digits:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .btn-copy-digits:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      /* ============================================================
+         FOOTER
+         ============================================================ */
+      .site-footer {
+        position: relative;
+        z-index: 10;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 32px 0;
+        margin-top: 16px;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        text-align: center;
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner {
+          flex-direction: row;
+          text-align: left;
+        }
+      }
+
+      .footer-powered {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.45);
+      }
+
+      .footer-brand {
+        margin-top: 4px;
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        background: linear-gradient(90deg, #ff5fb5, #a78bfa, #22d3ee);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.52);
+      }
+
+      .footer-links a {
+        white-space: nowrap;
+        transition: color 0.18s ease;
+      }
+
+      .footer-links a:hover {
+        color: #ffffff;
+      }
+
+      /* ============================================================
+         STAGGERED REVEAL & ACCESSIBILITY
+         ============================================================ */
+      .stagger-reveal {
+        opacity: 0;
+        transform: translateY(24px) scale(0.985);
+        transition:
+          opacity 0.6s var(--smooth),
+          transform 0.6s var(--smooth);
+        transition-delay: var(--reveal-delay, 0ms);
+      }
+
+      .stagger-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.65);
+        outline-offset: 2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+        .stagger-reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
   </head>
-  <body class="text-white antialiased selection:bg-[#ff5fb5]/30 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+
+  <body>
+    <div class="page-shell">
+      <!-- Top Scroll Depth Progress Bar -->
+      <div class="scroll-progress-track" aria-hidden="true">
+        <div id="scrollProgressBar" class="scroll-progress-fill"></div>
+      </div>
+
+      <!-- Atmospheric Layered Background -->
+      <div class="aurora-canvas" aria-hidden="true">
+        <div class="aurora-beam"></div>
+        <div class="aurora-orb aurora-orb-pink"></div>
+        <div class="aurora-orb aurora-orb-violet"></div>
+        <div class="aurora-orb aurora-orb-cyan"></div>
+      </div>
+      <div class="hairline-grid" aria-hidden="true"></div>
+
+      <!-- Top Bar Contract: 3 Zones -->
+      <header class="topbar">
+        <div class="container topbar-inner">
+          <a href="#top" class="brand-wordmark">GOJOxKAGUYA</a>
+
+          <nav class="topnav" aria-label="Primary navigation">
+            <a href="#portals">Pairing</a>
+            <a href="#guide">How It Works</a>
+            <a href="#modes">Portal Guide</a>
+            <a href="https://gojo-xkaguya-commands-center.vercel.app/" target="_blank" rel="noopener noreferrer">
+              Commands
+            </a>
+          </nav>
+
+          <a
+            href="https://gojoxkaguya-pairing.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-prism btn-prism-sm"
+          >
+            <span>Open Pair Hub</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="top" class="container main-content">
+        <!-- Section 1: Hero Split + Quick Links -->
+        <section id="portals" aria-labelledby="hero-heading" class="hero-grid">
+          <div class="hero-identity stagger-reveal" style="--reveal-delay: 40ms">
+            <div class="prism-avatar-shell">
+              <div class="prism-avatar-inner">
+                <img
+                  id="botAvatarImg"
+                  alt="GOJOxKAGUYA bot emblem avatar"
+                  referrerpolicy="no-referrer"
+                />
+                <div id="botAvatarFallback" class="avatar-svg-fallback" style="display: none" aria-hidden="true">
+                  <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                    <defs>
+                      <linearGradient id="crestGrad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#ff5fb5" />
+                        <stop offset="50%" stop-color="#a78bfa" />
+                        <stop offset="100%" stop-color="#22d3ee" />
+                      </linearGradient>
+                    </defs>
+                    <circle cx="32" cy="32" r="24" stroke="url(#crestGrad)" stroke-width="2" stroke-opacity="0.7" />
+                    <path d="M32 10 L38 26 L54 32 L38 38 L32 54 L26 38 L10 32 L26 26 Z" stroke="url(#crestGrad)" stroke-width="2" fill="rgba(167,139,250,0.14)" />
+                    <circle cx="32" cy="32" r="5" fill="url(#crestGrad)" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-kicker">
+              <span>WhatsApp MD Ecosystem</span>
+              <span aria-hidden="true">·</span>
+              <span>Multi-Device Pairing</span>
+            </div>
+
+            <h1 id="hero-heading" class="hero-title">GOJOxKAGUYA</h1>
+
+            <p class="hero-desc">
+              WhatsApp bot pairing hub — fast, secure, and beautifully simple. Connect your device, track updates, and browse commands from one portal.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                href="https://gojoxkaguya-pairing.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-prism btn-prism-lg"
+              >
+                <span>Start Pairing</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+
+              <button type="button" id="copyHubBtn" class="glass-surface btn-glass">
+                <svg id="copyHubIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <span id="copyHubLabel">Copy Hub Link</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="section-bar">
+              <h2 class="section-bar-title">Quick Links</h2>
+              <div class="section-bar-line" aria-hidden="true"></div>
+            </div>
+
+            <div class="links-stack">
+              <!-- Card 1: Pairing Website -->
+              <a
+                class="jelly-card stagger-reveal"
+                style="--accent: #ff5fb5; --reveal-delay: 80ms"
+                href="https://gojoxkaguya-pairing.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-glow
+                data-sound-card
+              >
+                <span class="jelly-border-glow" aria-hidden="true"></span>
+                <span class="jelly-spotlight" aria-hidden="true"></span>
+                <div class="card-row">
+                  <div class="jelly-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                    </svg>
+                  </div>
+                  <div class="card-body">
+                    <p class="card-cat">Primary Session</p>
+                    <h3 class="card-title">Pairing Website</h3>
+                    <p class="card-sub font-mono-code">gojoxkaguya-pairing.vercel.app</p>
+                  </div>
+                  <button
+                    type="button"
+                    class="copy-icon-btn"
+                    data-copy-url="https://gojoxkaguya-pairing.vercel.app/"
+                    aria-label="Copy Pairing Website URL"
+                    title="Copy URL"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg>
+                  </button>
+                  <span class="jelly-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+
+              <!-- Card 2: Mini Pairing -->
+              <a
+                class="jelly-card stagger-reveal"
+                style="--accent: #22d3ee; --reveal-delay: 160ms"
+                href="https://gojoxkaguya-mini.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-glow
+                data-sound-card
+              >
+                <span class="jelly-border-glow" aria-hidden="true"></span>
+                <span class="jelly-spotlight" aria-hidden="true"></span>
+                <div class="card-row">
+                  <div class="jelly-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="7" height="7" x="3" y="3" rx="1" />
+                      <rect width="7" height="7" x="14" y="3" rx="1" />
+                      <rect width="7" height="7" x="14" y="14" rx="1" />
+                      <rect width="7" height="7" x="3" y="14" rx="1" />
+                    </svg>
+                  </div>
+                  <div class="card-body">
+                    <p class="card-cat">Lightweight Link</p>
+                    <h3 class="card-title">Mini Pairing</h3>
+                    <p class="card-sub font-mono-code">gojoxkaguya-mini.vercel.app</p>
+                  </div>
+                  <button
+                    type="button"
+                    class="copy-icon-btn"
+                    data-copy-url="https://gojoxkaguya-mini.vercel.app/"
+                    aria-label="Copy Mini Pairing URL"
+                    title="Copy URL"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg>
+                  </button>
+                  <span class="jelly-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+
+              <!-- Card 3: WhatsApp Channel -->
+              <a
+                class="jelly-card stagger-reveal"
+                style="--accent: #22c55e; --reveal-delay: 240ms"
+                href="https://whatsapp.com/channel/0029VbD12tM4tRrsZRGbyF3p"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-glow
+                data-sound-card
+              >
+                <span class="jelly-border-glow" aria-hidden="true"></span>
+                <span class="jelly-spotlight" aria-hidden="true"></span>
+                <div class="card-row">
+                  <div class="jelly-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m3 11 18-5v12L3 14v-3z" />
+                      <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6" />
+                    </svg>
+                  </div>
+                  <div class="card-body">
+                    <p class="card-cat">Official Feed</p>
+                    <h3 class="card-title">WhatsApp Channel</h3>
+                    <p class="card-sub font-mono-code">Updates, releases &amp; support</p>
+                  </div>
+                  <button
+                    type="button"
+                    class="copy-icon-btn"
+                    data-copy-url="https://whatsapp.com/channel/0029VbD12tM4tRrsZRGbyF3p"
+                    aria-label="Copy WhatsApp Channel URL"
+                    title="Copy URL"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg>
+                  </button>
+                  <span class="jelly-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+
+              <!-- Card 4: Command Center -->
+              <a
+                class="jelly-card stagger-reveal"
+                style="--accent: #f59e0b; --reveal-delay: 320ms"
+                href="https://gojo-xkaguya-commands-center.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track-glow
+                data-sound-card
+              >
+                <span class="jelly-border-glow" aria-hidden="true"></span>
+                <span class="jelly-spotlight" aria-hidden="true"></span>
+                <div class="card-row">
+                  <div class="jelly-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="4 17 10 11 4 5" />
+                      <line x1="12" x2="20" y1="19" y2="19" />
+                    </svg>
+                  </div>
+                  <div class="card-body">
+                    <p class="card-cat">Documentation</p>
+                    <h3 class="card-title">Command Center</h3>
+                    <p class="card-sub font-mono-code">gojo-xkaguya-commands-center.vercel.app</p>
+                  </div>
+                  <button
+                    type="button"
+                    class="copy-icon-btn"
+                    data-copy-url="https://gojo-xkaguya-commands-center.vercel.app/"
+                    aria-label="Copy Command Center URL"
+                    title="Copy URL"
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg>
+                  </button>
+                  <span class="jelly-arrow" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Atmospheric Wave Divider 1 -->
+        <div class="section-divider" aria-hidden="true">
+          <div
+            class="divider-glow-band"
+            style="background: linear-gradient(90deg, transparent 0%, #ff5fb5 30%, #a78bfa 50%, #22d3ee 70%, transparent 100%)"
+          ></div>
+          <svg class="divider-wave-svg" viewBox="0 0 1200 44" fill="none" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="divBase1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ff5fb5" stop-opacity="0" />
+                <stop offset="22%" stop-color="#ff5fb5" stop-opacity="0.28" />
+                <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.48" />
+                <stop offset="78%" stop-color="#22d3ee" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="divPulse1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ff5fb5" stop-opacity="0" />
+                <stop offset="35%" stop-color="#ff5fb5" stop-opacity="0.85" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="65%" stop-color="#22d3ee" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M0 22 C 180 4, 340 40, 600 22 C 860 4, 1020 40, 1200 22" stroke="url(#divBase1)" stroke-width="1.25" stroke-linecap="round" />
+            <path class="divider-pulse-path" d="M0 22 C 180 4, 340 40, 600 22 C 860 4, 1020 40, 1200 22" stroke="url(#divPulse1)" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+          <div class="divider-prism-node" style="background: linear-gradient(135deg, #ff5fb5, #22d3ee)"></div>
+        </div>
+
+        <!-- Section 2: Pairing Workflow (Architectural Editorial Rail) -->
+        <section id="guide" aria-labelledby="guide-heading">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Setup Guide</p>
+              <h2 id="guide-heading" class="section-title">Pair your device in three steps</h2>
+            </div>
+            <p class="section-aside">
+              Works directly inside WhatsApp Linked Devices without scanning a secondary QR screen.
+            </p>
+          </div>
+
+          <div class="glass-surface steps-rail">
+            <div class="step-cell stagger-reveal" style="--reveal-delay: 40ms">
+              <span class="step-num font-mono-code" style="color: #ff5fb5">01.</span>
+              <h3 class="step-title">Choose Your Portal</h3>
+              <p class="step-desc">
+                Launch the primary Pairing Website for a full multi-device session, or pick Mini Pairing for fast lightweight linking.
+              </p>
+            </div>
+
+            <div class="step-cell stagger-reveal" style="--reveal-delay: 140ms">
+              <span class="step-num font-mono-code" style="color: #a78bfa">02.</span>
+              <h3 class="step-title">Generate Pair Code</h3>
+              <p class="step-desc">
+                Enter your WhatsApp number including country code without symbols to receive an 8-character pairing code.
+              </p>
+            </div>
+
+            <div class="step-cell stagger-reveal" style="--reveal-delay: 240ms">
+              <span class="step-num font-mono-code" style="color: #22d3ee">03.</span>
+              <h3 class="step-title">Link in WhatsApp</h3>
+              <p class="step-desc">
+                Open WhatsApp Linked Devices, tap Link with phone number instead, and confirm the pairing code.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Atmospheric Wave Divider 2 -->
+        <div class="section-divider" aria-hidden="true">
+          <div
+            class="divider-glow-band"
+            style="background: linear-gradient(90deg, transparent 0%, #22d3ee 30%, #a78bfa 50%, #ff5fb5 70%, transparent 100%)"
+          ></div>
+          <svg class="divider-wave-svg" viewBox="0 0 1200 44" fill="none" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="divBase2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0" />
+                <stop offset="22%" stop-color="#22d3ee" stop-opacity="0.28" />
+                <stop offset="50%" stop-color="#a78bfa" stop-opacity="0.48" />
+                <stop offset="78%" stop-color="#ff5fb5" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#ff5fb5" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="divPulse2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity="0" />
+                <stop offset="35%" stop-color="#22d3ee" stop-opacity="0.85" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.95" />
+                <stop offset="65%" stop-color="#ff5fb5" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#ff5fb5" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M0 22 C 180 4, 340 40, 600 22 C 860 4, 1020 40, 1200 22" stroke="url(#divBase2)" stroke-width="1.25" stroke-linecap="round" />
+            <path class="divider-pulse-path" d="M0 22 C 180 4, 340 40, 600 22 C 860 4, 1020 40, 1200 22" stroke="url(#divPulse2)" stroke-width="1.75" stroke-linecap="round" />
+          </svg>
+          <div class="divider-prism-node" style="background: linear-gradient(135deg, #22d3ee, #ff5fb5)"></div>
+        </div>
+
+        <!-- Section 3: Portal Guide (Staggered Jelly-Panel Cards + Pair Code Prep) -->
+        <section id="modes" aria-labelledby="modes-heading">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Portal Guide</p>
+              <h2 id="modes-heading" class="section-title">Choose the right portal for your setup</h2>
+            </div>
+
+            <div class="portal-toolbar">
+              <div class="tablist" role="tablist" aria-label="Highlight pairing portal">
+                <button type="button" class="tab-btn" role="tab" aria-selected="true" data-mode="standard">
+                  Standard Pairing
+                </button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="mini">
+                  Mini Pairing
+                </button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="commands">
+                  Command Modules
+                </button>
+              </div>
+
+              <button
+                type="button"
+                id="soundToggleBtn"
+                class="sound-btn"
+                aria-label="Mute tactile sound effects"
+              >
+                <svg id="soundIconOn" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <svg id="soundIconOff" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <line x1="22" x2="16" y1="9" y2="15" />
+                  <line x1="16" x2="22" y1="9" y2="15" />
+                </svg>
+                <span id="soundToggleLabel">Sound On</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Staggered 3-Card Portal Guide Grid -->
+          <div class="guide-grid">
+            <!-- Guide Card 1: Standard Pairing -->
+            <div class="stagger-reveal" style="--reveal-delay: 50ms">
+              <div
+                class="jelly-panel is-selected"
+                style="--accent: #ff5fb5; cursor: pointer"
+                data-track-glow
+                data-sound-card
+                data-guide-card="standard"
+                data-guide-label="Standard Pairing"
+                data-guide-accent="#ff5fb5"
+              >
+                <span class="jelly-border-glow" aria-hidden="true"></span>
+                <span class="jelly-spotlight" aria-hidden="true"></span>
+                <div class="panel-inner">
+                  <div>
+                    <div class="panel-top-row">
+                      <div class="jelly-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                        </svg>
+                      </div>
+                      <span class="panel-index font-mono-code">01</span>
+                    </div>
+
+                    <p class="panel-descriptor">Primary Session · Multi-Device</p>
+                    <h3 class="panel-heading">Full Multi-Device Bot Session</h3>
+                    <p class="panel-summary">
+                      Recommended when you want full session credentials and persistent multi-device sync across groups and direct chats.
+                    </p>
+
+                    <ul class="panel-list">
+                      <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff5fb5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>Generates full session string directly after 8-character code verification</span>
+                      </li>
+                      <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff5fb5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>Supports standard country-code phone input with instant code refresh</span>
+                      </li>
+                      <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff5fb5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>Built for continuous multi-device hosting and automated workflows</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="panel-footer">
+                    <span class="panel-domain font-mono-code">gojoxkaguya-pairing.vercel.app</span>
+                    <a
+                      href="https://gojoxkaguya-pairing.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="panel-cta"
+                      data-stop-select
+                    >
+                      <span>Standard Pairing</span>
+                      <span class="jelly-arrow jelly-arrow-sm" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M7 17 17 7" />
+                          <path d="M7 7h10v10" />
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Guide Card 2: Mini Pairing -->
+            <div class="stagger-reveal" style="--reveal-delay: 180ms">
+              <div
+                class="jelly-panel"
+                style="--accent: #22d3ee; cursor: pointer"
+                data-track-glow
+                data-sound-card
+                data-guide-card="mini"
+                data-guide-label="Mini Pairing"
+                data-guide-accent="#22d3ee"
+              >
+                <span class="jelly-border-glow" aria-hidden="true"></span>
+                <span class="jelly-spotlight" aria-hidden="true"></span>
+                <div class="panel-inner">
+                  <div>
+                    <div class="panel-top-row">
+                      <div class="jelly-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect width="7" height="7" x="3" y="3" rx="1" />
+                          <rect width="7" height="7" x="14" y="3" rx="1" />
+                          <rect width="7" height="7" x="14" y="14" rx="1" />
+                          <rect width="7" height="7" x="3" y="14" rx="1" />
+                        </svg>
+                      </div>
+                      <span class="panel-index font-mono-code">02</span>
+                    </div>
+
+                    <p class="panel-descriptor">Quick Link · Mobile Optimized</p>
+                    <h3 class="panel-heading">Lightweight Instant Connection</h3>
+                    <p class="panel-summary">
+                      Streamlined pairing portal tuned for rapid mobile linking with minimal page overhead and fast code delivery.
+                    </p>
+
+                    <ul class="panel-list">
+                      <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>Compact mobile-first interface built for quick one-handed pairing</span>
+                      </li>
+                      <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>Fast code generation with low-bandwidth overhead on mobile networks</span>
+                      </li>
+                      <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>Direct fallback when switching between active bot host instances</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="panel-footer">
+                    <span class="panel-domain font-mono-code">gojoxkaguya-mini.vercel.app</span>
+                    <a
+                      href="https://gojoxkaguya-mini.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="panel-cta"
+                      data-stop-select
+                    >
+                      <span>Mini Pairing</span>
+                      <span class="jelly-arrow jelly-arrow-sm" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M7 17 17 7" />
+                          <path d="M7 7h10v10" />
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Guide Card 3: Command Modules -->
+            <div class="stagger-reveal" style="--reveal-delay: 310ms">
+              <div
+                class="jelly-panel"
+                style="--accent: #f59e0b; cursor: pointer"
+                data-track-glow
+                data-sound-card
+                data-guide-card="commands"
+                data-guide-label="Command Modules"
+                data-guide-accent="#f59e0b"
+              >
+                <span class="jelly-border-glow" aria-hidden="true"></span>
+                <span class="jelly-spotlight" aria-hidden="true"></span>
+                <div class="panel-inner">
+                  <div>
+                    <div class="panel-top-row">
+                      <div class="jelly-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="4 17 10 11 4 5" />
+                          <line x1="12" x2="20" y1="19" y2="19" />
+                        </svg>
+                      </div>
+                      <span class="panel-index font-mono-code">03</span>
+                    </div>
+
+                    <p class="panel-descriptor">Reference · Prefix &amp; Modules</p>
+                    <h3 class="panel-heading">Explore Bot Prefix &amp; Tools</h3>
+                    <p class="panel-summary">
+                      Browse every supported command category, usage syntax, and permission level inside the Command Center.
+                    </p>
+
+                    <ul class="panel-list">
+                      <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>Indexed command directory covering media, group moderation, and utilities</span>
+                      </li>
+                      <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>Clear prefix examples you can copy directly into any WhatsApp chat</span>
+                      </li>
+                      <li>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                        <span>Paired with release notes shared through the official WhatsApp Channel</span>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="panel-footer">
+                    <span class="panel-domain font-mono-code">gojo-xkaguya-commands-center.vercel.app</span>
+                    <a
+                      href="https://gojo-xkaguya-commands-center.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="panel-cta"
+                      data-stop-select
+                    >
+                      <span>Command Modules</span>
+                      <span class="jelly-arrow jelly-arrow-sm" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M7 17 17 7" />
+                          <path d="M7 7h10v10" />
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Integrated Pair Code Prep Utility Card -->
+          <div class="stagger-reveal" style="--reveal-delay: 140ms">
+            <div id="prepPanel" class="jelly-panel" style="--accent: #ff5fb5" data-track-glow data-sound-card>
+              <span class="jelly-border-glow" aria-hidden="true"></span>
+              <span class="jelly-spotlight" aria-hidden="true"></span>
+              <div class="prep-grid">
+                <div class="prep-lead">
+                  <div class="jelly-icon" style="margin-top: 2px">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+                      <path d="M12 18h.01" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="panel-descriptor" style="margin-top: 0">Pair Code Prep · Country-Code Formatter</p>
+                    <h3 class="panel-heading">Format your WhatsApp number</h3>
+                    <p class="panel-summary" style="margin-top: 6px">
+                      Strip spaces, dashes, and plus signs into clean digits before launching
+                      <span id="prepSelectedPortalName">Standard Pairing</span>.
+                    </p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="phonePrepInput" class="prep-label">Phone number with country code</label>
+                  <input
+                    id="phonePrepInput"
+                    type="tel"
+                    inputmode="tel"
+                    class="prep-input font-mono-code"
+                    placeholder="e.g. +1 (555) 234-5678"
+                  />
+                </div>
+
+                <div class="prep-output">
+                  <div class="prep-digits-wrap">
+                    <p id="phonePrepStatus" class="prep-status">7–15 digits</p>
+                    <p id="phonePrepDigits" class="prep-digits font-mono-code">Waiting for input</p>
+                  </div>
+
+                  <button type="button" id="copyDigitsBtn" class="btn-copy-digits" disabled>
+                    <svg id="copyDigitsIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                    </svg>
+                    <span id="copyDigitsLabel">Copy Digits</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Quiet Footer -->
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div>
+            <p class="footer-powered">Powered by</p>
+            <p class="footer-brand">GOJOxKAGUYA MD</p>
+          </div>
+
+          <div class="footer-links">
+            <a href="https://gojoxkaguya-pairing.vercel.app/" target="_blank" rel="noopener noreferrer">Pairing Website</a>
+            <a href="https://gojoxkaguya-mini.vercel.app/" target="_blank" rel="noopener noreferrer">Mini Pairing</a>
+            <a href="https://whatsapp.com/channel/0029VbD12tM4tRrsZRGbyF3p" target="_blank" rel="noopener noreferrer">WhatsApp Channel</a>
+            <a href="https://gojo-xkaguya-commands-center.vercel.app/" target="_blank" rel="noopener noreferrer">Command Center</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* ==========================================================
+           1. BOT AVATAR (LIVE GIF + INLINE SVG FALLBACK)
+           ========================================================== */
+        var BOT_GIF_URL = 'https://i.postimg.cc/qRDKPYTm/temp.gif';
+        var avatarImg = document.getElementById('botAvatarImg');
+        var avatarFallback = document.getElementById('botAvatarFallback');
+
+        if (avatarImg && avatarFallback) {
+          avatarImg.addEventListener(
+            'error',
+            function () {
+              avatarImg.style.display = 'none';
+              avatarFallback.style.display = 'grid';
+            },
+            { once: true }
+          );
+          avatarImg.src = BOT_GIF_URL;
+        }
+
+        /* ==========================================================
+           2. LOW-LATENCY WEB AUDIO TACTILE SOUND ENGINE
+           ========================================================== */
+        var audioCtx = null;
+        var soundEnabled = true;
+        var lastHoverSoundAt = 0;
+
+        function getAudioContext() {
+          if (!soundEnabled) return null;
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        }
+
+        function playGlassThud() {
+          var ctx = getAudioContext();
+          if (!ctx) return;
+          var now = ctx.currentTime;
+
+          var bodyOsc = ctx.createOscillator();
+          var bodyGain = ctx.createGain();
+          var filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(420, now);
+
+          bodyOsc.type = 'sine';
+          bodyOsc.frequency.setValueAtTime(155, now);
+          bodyOsc.frequency.exponentialRampToValueAtTime(52, now + 0.08);
+
+          bodyGain.gain.setValueAtTime(0.001, now);
+          bodyGain.gain.linearRampToValueAtTime(0.11, now + 0.006);
+          bodyGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
+
+          bodyOsc.connect(filter);
+          filter.connect(bodyGain);
+          bodyGain.connect(ctx.destination);
+          bodyOsc.start(now);
+          bodyOsc.stop(now + 0.095);
+
+          var tapOsc = ctx.createOscillator();
+          var tapGain = ctx.createGain();
+          tapOsc.type = 'triangle';
+          tapOsc.frequency.setValueAtTime(540, now);
+          tapOsc.frequency.exponentialRampToValueAtTime(210, now + 0.022);
+          tapGain.gain.setValueAtTime(0.032, now);
+          tapGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.025);
+
+          tapOsc.connect(tapGain);
+          tapGain.connect(ctx.destination);
+          tapOsc.start(now);
+          tapOsc.stop(now + 0.028);
+        }
+
+        function playGlassTick(bypassCooldown) {
+          var nowMs = performance.now();
+          if (!bypassCooldown && nowMs - lastHoverSoundAt < 90) return;
+          lastHoverSoundAt = nowMs;
+
+          var ctx = getAudioContext();
+          if (!ctx) return;
+          var now = ctx.currentTime;
+
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1320, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.018);
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.024, now + 0.003);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.022);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.025);
+        }
+
+        function playGlassConfirm() {
+          var ctx = getAudioContext();
+          if (!ctx) return;
+          var now = ctx.currentTime;
+          [880, 1318.5].forEach(function (freq, i) {
+            var start = now + i * 0.038;
+            var osc = ctx.createOscillator();
+            var gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.035, start + 0.005);
+            gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.075);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.08);
+          });
+        }
+
+        /* ==========================================================
+           3. TOP SCROLL DEPTH PROGRESS BAR (SPRING-SMOOTHED)
+           ========================================================== */
+        var progressBar = document.getElementById('scrollProgressBar');
+        var currentProgress = 0;
+        var targetProgress = 0;
+        var rafId = null;
+
+        function computeScrollTarget() {
+          var doc = document.documentElement;
+          var scrollTop = window.scrollY || doc.scrollTop || 0;
+          var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+          targetProgress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+        }
+
+        function tickProgress() {
+          currentProgress += (targetProgress - currentProgress) * 0.18;
+          if (Math.abs(targetProgress - currentProgress) < 0.0008) {
+            currentProgress = targetProgress;
+          }
+          if (progressBar) {
+            progressBar.style.transform = 'scaleX(' + currentProgress.toFixed(4) + ')';
+          }
+          if (currentProgress !== targetProgress) {
+            rafId = requestAnimationFrame(tickProgress);
+          } else {
+            rafId = null;
+          }
+        }
+
+        window.addEventListener(
+          'scroll',
+          function () {
+            computeScrollTarget();
+            if (!rafId) rafId = requestAnimationFrame(tickProgress);
+          },
+          { passive: true }
+        );
+        computeScrollTarget();
+        tickProgress();
+
+        /* ==========================================================
+           4. MOUSEMOVE DIRECTIONAL GLOW (--mx / --my) & SOUND HOOKS
+           ========================================================== */
+        document.querySelectorAll('[data-track-glow]').forEach(function (card) {
+          card.addEventListener(
+            'mousemove',
+            function (e) {
+              var rect = card.getBoundingClientRect();
+              card.style.setProperty('--mx', e.clientX - rect.left + 'px');
+              card.style.setProperty('--my', e.clientY - rect.top + 'px');
+            },
+            { passive: true }
+          );
+        });
+
+        document.querySelectorAll('[data-sound-card]').forEach(function (card) {
+          card.addEventListener('mouseenter', function () {
+            playGlassTick(false);
+          });
+          card.addEventListener('pointerdown', function () {
+            playGlassThud();
+          });
+        });
+
+        document.querySelectorAll('[data-stop-select]').forEach(function (link) {
+          link.addEventListener('pointerdown', function (e) {
+            e.stopPropagation();
+            playGlassThud();
+          });
+          link.addEventListener('click', function (e) {
+            e.stopPropagation();
+          });
+        });
+
+        /* ==========================================================
+           5. STAGGERED SCROLL REVEAL (INTERSECTION OBSERVER)
+           ========================================================== */
+        var revealNodes = document.querySelectorAll('.stagger-reveal');
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (reduceMotion || !('IntersectionObserver' in window)) {
+          revealNodes.forEach(function (el) {
+            el.classList.add('is-visible');
+          });
+        } else {
+          var observer = new IntersectionObserver(
+            function (entries, obs) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  obs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.15 }
+          );
+          revealNodes.forEach(function (el) {
+            observer.observe(el);
+          });
+        }
+
+        /* ==========================================================
+           6. CLIPBOARD HELPERS (HUB LINK & CARD URLS)
+           ========================================================== */
+        function copyToClipboard(text, onDone) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(onDone).catch(function () {
+              fallbackCopy(text);
+              onDone();
+            });
+          } else {
+            fallbackCopy(text);
+            onDone();
+          }
+        }
+
+        function fallbackCopy(text) {
+          var el = document.createElement('textarea');
+          el.value = text;
+          document.body.appendChild(el);
+          el.select();
+          document.execCommand('copy');
+          document.body.removeChild(el);
+        }
+
+        var CHECK_SVG =
+          '<polyline points="20 6 9 17 4 12" stroke="#22c55e" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />';
+        var COPY_SVG =
+          '<rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />';
+
+        var copyHubBtn = document.getElementById('copyHubBtn');
+        var copyHubIcon = document.getElementById('copyHubIcon');
+        var copyHubLabel = document.getElementById('copyHubLabel');
+
+        if (copyHubBtn) {
+          copyHubBtn.addEventListener('click', function () {
+            playGlassConfirm();
+            copyToClipboard(window.location.href, function () {
+              if (copyHubIcon) copyHubIcon.innerHTML = CHECK_SVG;
+              if (copyHubLabel) copyHubLabel.textContent = 'Hub Link Copied';
+              setTimeout(function () {
+                if (copyHubIcon) copyHubIcon.innerHTML = COPY_SVG;
+                if (copyHubLabel) copyHubLabel.textContent = 'Copy Hub Link';
+              }, 1800);
+            });
+          });
+        }
+
+        document.querySelectorAll('[data-copy-url]').forEach(function (btn) {
+          btn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            playGlassConfirm();
+            var url = btn.getAttribute('data-copy-url') || '';
+            var svg = btn.querySelector('svg');
+            copyToClipboard(url, function () {
+              if (svg) svg.innerHTML = CHECK_SVG;
+              btn.setAttribute('title', 'Copied URL');
+              setTimeout(function () {
+                if (svg) svg.innerHTML = COPY_SVG;
+                btn.setAttribute('title', 'Copy URL');
+              }, 1800);
+            });
+          });
+        });
+
+        /* ==========================================================
+           7. PORTAL GUIDE SELECTION, SOUND TOGGLE & PHONE FORMATTER
+           ========================================================== */
+        var tabBtns = document.querySelectorAll('.tab-btn[data-mode]');
+        var guideCards = document.querySelectorAll('[data-guide-card]');
+        var prepPanel = document.getElementById('prepPanel');
+        var prepPortalName = document.getElementById('prepSelectedPortalName');
+        var phoneInput = document.getElementById('phonePrepInput');
+        var phoneStatus = document.getElementById('phonePrepStatus');
+        var phoneDigits = document.getElementById('phonePrepDigits');
+        var copyDigitsBtn = document.getElementById('copyDigitsBtn');
+        var copyDigitsIcon = document.getElementById('copyDigitsIcon');
+        var copyDigitsLabel = document.getElementById('copyDigitsLabel');
+
+        var activeAccent = '#ff5fb5';
+        var currentCleanDigits = '';
+        var isPhoneReady = false;
+
+        function selectGuideMode(modeId) {
+          tabBtns.forEach(function (btn) {
+            btn.setAttribute('aria-selected', btn.getAttribute('data-mode') === modeId ? 'true' : 'false');
+          });
+
+          guideCards.forEach(function (card) {
+            var match = card.getAttribute('data-guide-card') === modeId;
+            card.classList.toggle('is-selected', match);
+            if (match) {
+              activeAccent = card.getAttribute('data-guide-accent') || '#ff5fb5';
+              if (prepPortalName) {
+                prepPortalName.textContent = card.getAttribute('data-guide-label') || 'Standard Pairing';
+              }
+            }
+          });
+
+          if (prepPanel && !isPhoneReady) {
+            prepPanel.style.setProperty('--accent', activeAccent);
+          }
+        }
+
+        tabBtns.forEach(function (btn) {
+          btn.addEventListener('pointerdown', function () {
+            playGlassThud();
+          });
+          btn.addEventListener('click', function () {
+            selectGuideMode(btn.getAttribute('data-mode'));
+          });
+        });
+
+        guideCards.forEach(function (card) {
+          card.addEventListener('click', function () {
+            selectGuideMode(card.getAttribute('data-guide-card'));
+          });
+        });
+
+        var soundToggleBtn = document.getElementById('soundToggleBtn');
+        var soundIconOn = document.getElementById('soundIconOn');
+        var soundIconOff = document.getElementById('soundIconOff');
+        var soundToggleLabel = document.getElementById('soundToggleLabel');
+
+        if (soundToggleBtn) {
+          soundToggleBtn.addEventListener('click', function () {
+            soundEnabled = !soundEnabled;
+            if (soundIconOn) soundIconOn.style.display = soundEnabled ? 'block' : 'none';
+            if (soundIconOff) soundIconOff.style.display = soundEnabled ? 'none' : 'block';
+            if (soundToggleLabel) soundToggleLabel.textContent = soundEnabled ? 'Sound On' : 'Muted';
+            soundToggleBtn.setAttribute(
+              'aria-label',
+              soundEnabled ? 'Mute tactile sound effects' : 'Enable tactile sound effects'
+            );
+            if (soundEnabled) playGlassTick(true);
+          });
+        }
+
+        if (phoneInput) {
+          phoneInput.addEventListener('input', function () {
+            var raw = phoneInput.value || '';
+            currentCleanDigits = raw.replace(/\D/g, '');
+            isPhoneReady = currentCleanDigits.length >= 7 && currentCleanDigits.length <= 15;
+
+            if (phoneStatus) {
+              if (raw.length === 0) {
+                phoneStatus.textContent = '7–15 digits';
+              } else if (isPhoneReady) {
+                phoneStatus.textContent = currentCleanDigits.length + ' digits ready';
+              } else {
+                phoneStatus.textContent = currentCleanDigits.length + ' / 7–15 digits';
+              }
+            }
+
+            if (phoneDigits) {
+              phoneDigits.textContent = currentCleanDigits || 'Waiting for input';
+            }
+
+            if (copyDigitsBtn) {
+              copyDigitsBtn.disabled = !isPhoneReady;
+            }
+
+            if (prepPanel) {
+              prepPanel.style.setProperty('--accent', isPhoneReady ? '#22c55e' : activeAccent);
+            }
+          });
+        }
+
+        if (copyDigitsBtn) {
+          copyDigitsBtn.addEventListener('pointerdown', function () {
+            if (isPhoneReady) playGlassThud();
+          });
+          copyDigitsBtn.addEventListener('click', function () {
+            if (!isPhoneReady) return;
+            playGlassConfirm();
+            copyToClipboard(currentCleanDigits, function () {
+              if (copyDigitsIcon) {
+                copyDigitsIcon.innerHTML =
+                  '<polyline points="20 6 9 17 4 12" stroke="#16a34a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />';
+              }
+              if (copyDigitsLabel) copyDigitsLabel.textContent = 'Copied';
+              setTimeout(function () {
+                if (copyDigitsIcon) copyDigitsIcon.innerHTML = COPY_SVG;
+                if (copyDigitsLabel) copyDigitsLabel.textContent = 'Copy Digits';
+              }, 1800);
+            });
+          });
+        }
+      })();
+    </script>
   </body>
 </html>
-
